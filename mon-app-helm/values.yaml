@@ -1,0 +1,68 @@
+# Valeurs par défaut pour mon-app-helm
+
+# Nombre de réplicas
+replicaCount: 1
+
+# Configuration de l'image (personnalisée avec votre username Docker Hub)
+image:
+  repository: hassanehamani/mon-app-gitops   # <-- REMPLACEZ par votre username Docker Hub
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# Surcharge des noms (pour que la release s'appelle bien "hassane-app")
+nameOverride: "hassane-app"
+fullnameOverride: "hassane-app"
+
+# Compte de service (obligatoire pour le template)
+serviceAccount:
+  create: true
+  annotations: {}
+  name: "hassane-app-sa"
+
+# Contexte de sécurité (laisser vide par défaut)
+podSecurityContext: {}
+securityContext: {}
+
+# Service (expose l'application)
+service:
+  type: NodePort
+  port: 5000
+  targetPort: 5000
+  nodePort: 30001
+
+# Ingress (désactivé pour l'instant)
+ingress:
+  enabled: false
+
+# Ressources CPU/Mémoire
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+# Auto-scaling (désactivé pour l'instant)
+autoscaling:
+  enabled: false
+
+# Affinités et tolérance (laisser vide)
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# Probes de santé (utilise l'endpoint /health de votre app)
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 5000
+  initialDelaySeconds: 10
+  periodSeconds: 10
+
+readinessProbe:
+  httpGet:
+    path: /health
+    port: 5000
+  initialDelaySeconds: 5
+  periodSeconds: 5
